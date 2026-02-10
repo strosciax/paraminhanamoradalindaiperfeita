@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Página 2 - Cadeado</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #e6f7ff;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    h1 {
+      margin: 20px;
+      font-size: 1.2em;
+    }
+    #cadeado {
+      font-size: 80px;
+      margin: 20px auto;
+    }
+    #chave {
+      font-size: 50px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      transition: all 0.5s ease;
+    }
+    #nextBtn {
+      display: none;
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔑 Coloque a chave no cadeado!</h1>
+  <div id="cadeado">🔒</div>
+  <div id="chave">🗝️✨</div>
+  <button id="nextBtn" onclick="location.href='pagina3.html'">Abrir a carta</button>
+
+  <script>
+    let attempts = 0;
+    const chave = document.getElementById("chave");
+
+    chave.onclick = () => {
+      if(attempts < 3){
+        // chave foge para posição aleatória dentro da tela
+        const newTop = Math.random() * (window.innerHeight - 100);
+        const newLeft = Math.random() * (window.innerWidth - 100);
+        chave.style.top = newTop + "px";
+        chave.style.left = newLeft + "px";
+        attempts++;
+      } else {
+        // depois de 3 fugas, aparece o botão
+        document.getElementById("nextBtn").style.display = "inline-block";
+        chave.style.top = "50%";
+        chave.style.left = "50%";
+        chave.style.transform = "translate(-50%, -50%)";
+      }
+    };
+  </script>
+</body>
+</html>
